@@ -10,7 +10,6 @@ output-filename = "~/Imagens/%Y-%m-%d-%H%M%S_satty.png"
 save-after-copy = false
 actions-on-enter = ["save-to-clipboard", "exit"]
 actions-on-escape = ["exit"]
-corner-roundness = 12
 primary-highlighter = "block"
 
 [font]
