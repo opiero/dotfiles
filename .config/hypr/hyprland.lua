@@ -159,6 +159,12 @@ hl.config({
         force_default_wallpaper = -1,
         disable_hyprland_logo   = false,
     },
+    -- App em tela cheia (Chrome) pedia gama ampla e o Hyprland trocava o modo de cor do
+    -- eDP-1, que roda em 8 bits: aparecia o aviso "gama de cores amplo... não está em 10 bits".
+    -- Desligado, tudo é convertido pra sRGB e o monitor não muda de modo.
+    render = {
+        cm_auto_hdr = 0,
+    },
 })
 
 
