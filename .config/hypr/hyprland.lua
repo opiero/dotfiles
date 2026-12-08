@@ -212,8 +212,9 @@ hl.bind("SUPER + CONTROL + V", hl.dsp.exec_cmd(terminal .. " --class floating-de
 hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd(terminal .. " --class floating-default -e 'lazydocker'"), { description = "abre o lazydocker" })
 hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd(terminal .. " --class floating-default -e 'bluetui'"), { description = "abre o bluetooth" })
 -- O print abre no satty pra anotar (setas, formas, texto); config em ~/.config/satty.
-hl.bind("PRINT", hl.dsp.exec_cmd("/home/pieroc/.local/bin/hyprshot -m window --raw | satty --filename -"), { description = "bate o print da janela e abre pra anotar" })
-hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("/home/pieroc/.local/bin/hyprshot -m region --raw | satty --filename -"), { description = "bate o print da região e abre pra anotar" })
+-- GDK_DISABLE=vulkan: sem isso o GTK sonda o Vulkan, acorda a NVIDIA (dormindo) e o satty leva ~3 s pra abrir em vez de ~0,8 s.
+hl.bind("PRINT", hl.dsp.exec_cmd("/home/pieroc/.local/bin/hyprshot -m window --raw | GDK_DISABLE=vulkan satty --filename -"), { description = "bate o print da janela e abre pra anotar" })
+hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("/home/pieroc/.local/bin/hyprshot -m region --raw | GDK_DISABLE=vulkan satty --filename -"), { description = "bate o print da região e abre pra anotar" })
 
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), { description = "abre o gerenciador de arquivos" })
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }), { description = "alterna a janela entre flutuante e tiled" })
