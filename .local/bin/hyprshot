@@ -306,4 +306,8 @@ args $0 "$@"
 
 SAVE_FULLPATH="$SAVEDIR/$FILENAME"
 [ $CLIPBOARD -eq 0 ] && Print "Saving in: %s\n" "$SAVE_FULLPATH"
-begin_grab $OPTION & checkRunning
+# Antes era "begin_grab & checkRunning": o checkRunning dormia 1 s fixo e prendia
+# o stdout, então o satty só recebia o fim da imagem depois desse segundo.
+# Agora roda em primeiro plano e só derruba o hyprpicker (--freeze) no fim.
+trap 'pkill hyprpicker 2>/dev/null || true' EXIT
+begin_grab $OPTION
